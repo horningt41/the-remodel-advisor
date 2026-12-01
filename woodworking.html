@@ -34,7 +34,7 @@
         <div>
           <p class="eyebrow">Custom woodworking</p>
           <h1>Handmade hardwood pieces, <em>built to order.</em></h1>
-          <p class="lede">Alongside consulting, I build pieces in my shop: cutting boards, coasters, table tops, and small furniture. Buy one that's finished and ready, or have one built to your size and wood. If it's made of wood, ask.</p>
+          <p class="lede">Alongside consulting, I build pieces in my shop: cutting boards, coasters, table tops, and small furniture. Choose one that's finished and ready, or have one built to your size and wood. If it's made of wood, ask.</p>
           <div class="btn-row">
             <a class="btn" href="#shop">Shop Finished Pieces <span data-icon="arrow"></span></a>
             <a class="btn btn--ghost" href="#request">Request a Custom Piece</a>
@@ -69,7 +69,7 @@
         </div>
         <p class="shop-status" id="shop-status" role="status">Loading pieces for sale…</p>
         <div class="shop" id="shop-grid" hidden></div>
-        <p class="shop-note">Small pieces can ship. Large pieces are local pickup or delivery around Greater Cincinnati, arranged after you order. Want it in a different size or wood? <a href="#request">Request a custom version</a>.</p>
+        <p class="shop-note">Small pieces can ship. Large pieces are local pickup or delivery around Greater Cincinnati, arranged with you directly. Want it in a different size or wood? <a href="#request">Request a custom version</a>.</p>
       </div>
     </section>
 
@@ -316,6 +316,7 @@
                   <label for="w-piece">What would you like made? <span class="req" aria-hidden="true">*</span></label>
                   <select id="w-piece" name="piece" required>
                     <option value="">Choose one…</option>
+                    <option value="shop">A piece listed in the shop</option>
                     <option value="boards">Cutting or serving board</option>
                     <option value="small-goods">Coasters or small goods</option>
                     <option value="table-tops">Table top or slab</option>
@@ -436,6 +437,11 @@
         if (piece && [...pieceSelect.options].some((o) => o.value === piece)) pieceSelect.value = piece;
       }
       preselect();
+
+      // "Request This Piece" from a shop listing: name the piece in the description
+      const shopItem = new URLSearchParams(location.search).get("item");
+      const desc = document.getElementById("w-desc");
+      if (shopItem && !desc.value) desc.value = "I'd like the “" + shopItem.slice(0, 200) + "” listed in the shop.\n";
 
       // "Request one" links: pick the type and jump to the form without reloading
       document.querySelectorAll('a[href^="?piece="]').forEach((link) => {

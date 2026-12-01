@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { SquareError } from "../netlify/lib/square.mjs";
-import { createCheckout, loadListings, selectShopItems, shippingExtraCents, shippingFeeCents, shippingFor, toListings } from "../netlify/lib/shop.mjs";
+import { checkoutOpen, createCheckout, loadListings, selectShopItems, shippingExtraCents, shippingFeeCents, shippingFor, toListings } from "../netlify/lib/shop.mjs";
 
 const LOC = "LOC1";
 const category = (id, name) => ({ type: "CATEGORY", id, category_data: { name } });
@@ -190,4 +190,9 @@ test("refuses checkouts the shop can't fill", async () => {
     /pickup or delivery only/,
   );
   assert.equal(square.calls.length, 0);
+});
+
+test("checkout stays closed unless SHOP_CHECKOUT_OPEN is true", () => {
+  for (const value of [undefined, null, "", "false", "0", "yes", "1"]) assert.equal(checkoutOpen(value), false, String(value));
+  for (const value of ["true", "TRUE", " true "]) assert.equal(checkoutOpen(value), true, value);
 });

@@ -8,6 +8,12 @@ export const PICKUP_CATEGORY = process.env.SQUARE_PICKUP_CATEGORY || "Pickup onl
 export const MAX_QUANTITY = 10;
 const SITE_ORIGIN = process.env.PUBLIC_SITE_ORIGIN || "https://askremodel.com";
 
+// Online checkout stays closed (requests only) unless SHOP_CHECKOUT_OPEN is "true".
+// Closed by default so the shop can't take a sale before the Ohio vendor's license is in place.
+export function checkoutOpen(value = process.env.SHOP_CHECKOUT_OPEN) {
+  return String(value ?? "").trim().toLowerCase() === "true";
+}
+
 // Flat shipping charge in cents. Unset means shipping isn't offered yet (pickup only);
 // "0" means free shipping.
 export function shippingFeeCents(value = process.env.SQUARE_SHOP_SHIPPING_CENTS) {

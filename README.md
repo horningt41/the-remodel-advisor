@@ -26,6 +26,7 @@ Shared pieces are filled in by JS: `<span data-icon="name">` becomes an icon, an
 - [ ] **Square booking:** Ted connects (or reconnects, to grant the new customer-lookup permission) his account using the setup link below, then makes and refunds one real test booking
 - [ ] **Photos:** every "Photo needed" placeholder (hero, about, services, gallery)
 - [ ] **Reviews:** replace the three "Sample review" cards on the home page with real ones, or remove the section
+- [ ] **Vendor's license:** once Ohio issues it, set `SHOP_CHECKOUT_OPEN=true` in Netlify and redeploy to turn online checkout back on (see Woodworking shop below)
 - [ ] **Shop:** reconnect Square (setup link below) to grant the shop permissions; in Square, create a `Shop` category and a `Pickup only` category, turn on sales tax for shop items, and add the first listings; set `SQUARE_SHOP_SHIPPING_CENTS` in Netlify to offer shipping
 - [ ] **Woodworking page:** real photos with wood/size/finish captions, starting prices, deposit, lead times, delivery/shipping, guarantee, joinery, follow-up time (all flagged `.todo` or "Photo needed"); add an email notification for the `woodworking-request` form in Netlify
 - [ ] **Copy flagged `.todo`:** travel radius, Ted's story, psychology background
@@ -59,7 +60,9 @@ Listings live in Square, not in this repo. To list a piece, add an item in Squar
 | Function | Job |
 | --- | --- |
 | `square-shop` | Public list of Shop items (or one, with `?id=`), with stock from Square inventory |
-| `square-shop-checkout` | Re-checks stock, then creates a Square-hosted checkout page (Checkout API payment link) and returns its URL |
+| `square-shop-checkout` | Refuses all orders unless `SHOP_CHECKOUT_OPEN=true`; otherwise re-checks stock, then creates a Square-hosted checkout page (Checkout API payment link) and returns its URL |
+
+**Checkout switch:** online checkout is off unless the Netlify environment variable `SHOP_CHECKOUT_OPEN` is `true`. While it's off (the default), the shop is requests only: listings and prices still show, a "Requests only for now" notice explains checkout is paused until the Ohio vendor's license is issued, and each piece page has a "Request This Piece" button that opens the `woodworking-request` form with the piece named. `square-shop-checkout` refuses every checkout while it's off. To turn checkout on, set the variable and trigger a redeploy (Netlify only applies new environment variables to functions on the next deploy).
 
 Buyers choose local pickup/delivery or shipping on the piece page. Shipping uses Square's address form and a flat `SQUARE_SHOP_SHIPPING_CENTS` charge (unset = no shipping offered, `0` = free), plus `SQUARE_SHOP_SHIPPING_EXTRA_CENTS` for each piece after the first in an order (unset = none). Sales tax follows Ohio's rules for an Ohio seller: pickup, local delivery and shipments to Ohio are charged the tax set on the Square item (set it to your county's total rate), and that tax also covers the shipping charge. Buyers shipping to another state choose "Another state" and pay no tax; each order carries a note saying which option they chose, so check the address matches. Orders and payments appear in the Square Dashboard; pickup orders carry a "Local pickup or delivery" note. Optional overrides: `SQUARE_SHOP_CATEGORY`, `SQUARE_PICKUP_CATEGORY`.
 

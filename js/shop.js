@@ -37,6 +37,18 @@
     return result;
   }
 
+  // Shown while online checkout is closed (SHOP_CHECKOUT_OPEN not set in Netlify).
+  function requestsOnlyNotice() {
+    return el("div", { class: "shop-notice", role: "note" }, [
+      el("p", { class: "shop-notice__title", text: "Requests only for now" }),
+      el("p", { text: "Online checkout is paused while the shop's Ohio vendor's license is being issued. "
+        + "You can still request any piece listed here. I'll follow up to arrange it once the license is confirmed." }),
+    ]);
+  }
+
+  // Link to the request form with the shop option picked and the piece named.
+  const requestHref = (item) => "/woodworking?piece=shop&item=" + encodeURIComponent(item.name) + "#request";
+
   function tagsFor(item) {
     const tags = [];
     if (item.soldOut) tags.push(el("span", { class: "shop-tag shop-tag--sold", text: "Sold" }));
@@ -48,7 +60,7 @@
   /* ---------- Shop grid (woodworking page) ---------- */
   async function renderGrid(grid, status) {
     try {
-      const { items } = await getJson("/.netlify/functions/square-shop");
+      const { items, shop } = await getJson("/.netlify/functions/square-shop");
       if (!items.length) {
         status.replaceChildren(
           "Nothing is listed right now. New pieces go up as they come out of the shop. ",
@@ -75,6 +87,7 @@
           ]),
         ]);
       }));
+      if (shop?.checkoutOpen !== true) grid.before(requestsOnlyNotice());
       grid.hidden = false;
       status.hidden = true;
     } catch {
@@ -97,8 +110,9 @@
 
     let item;
     let shipping;
+    let shop;
     try {
-      ({ item, shipping } = await getJson("/.netlify/functions/square-shop?id=" + encodeURIComponent(id)));
+      ({ item, shipping, shop } = await getJson("/.netlify/functions/square-shop?id=" + encodeURIComponent(id)));
     } catch (error) {
       status.textContent = error.status === 404
         ? "That piece isn't listed anymore. It may have sold. Browse the shop to see what's available."
@@ -133,6 +147,26 @@
       show(0);
     } else {
       main.replaceChildren(el("span", { class: "shop-card__empty", text: "Photo coming soon" }));
+    }
+
+    // Requests only: no checkout, just the notice and a link to the request form.
+    if (shop?.checkoutOpen !== true) {
+      document.getElementById("piece-price").textContent = item.priceFromCents === item.priceToCents
+        ? money(item.priceFromCents)
+        : "From " + money(item.priceFromCents);
+      document.getElementById("piece-tags").replaceChildren(...tagsFor(item));
+      const options = item.variations.length > 1
+        ? el("p", { class: "piece__fine", text: "Options: " + item.variations.map((v) => v.name + " (" + money(v.priceCents) + ")").join(", ") + ". Mention the one you want in your request." })
+        : null;
+      document.getElementById("piece-form").replaceWith(el("div", { class: "piece__buy" }, [
+        requestsOnlyNotice(),
+        options,
+        el("a", { class: "btn btn--block", href: requestHref(item), text: item.soldOut ? "Request One Like It" : "Request This Piece" }),
+        el("p", { class: "piece__fine", text: "No payment is taken now. Ohio sales tax will apply to pickup, local delivery, and Ohio shipments." }),
+      ]));
+      status.hidden = true;
+      root.hidden = false;
+      return;
     }
 
     // Buy panel

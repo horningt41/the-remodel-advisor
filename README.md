@@ -26,7 +26,7 @@ Shared pieces are filled in by JS: `<span data-icon="name">` becomes an icon, an
 - [ ] **Square booking:** Ted connects (or reconnects, to grant the new customer-lookup permission) his account using the setup link below, then makes and refunds one real test booking
 - [ ] **Photos:** every "Photo needed" placeholder (hero, about, services, gallery)
 - [ ] **Reviews:** replace the three "Sample review" cards on the home page with real ones, or remove the section
-- [ ] **Vendor's license:** once Ohio issues it, set `SHOP_CHECKOUT_OPEN=true` in Netlify and redeploy to turn online checkout back on (see Woodworking shop below)
+- [x] **Vendor's license:** active as of Dec 1, 2026; `SHOP_CHECKOUT_OPEN=true` is set in Netlify, so online checkout is on (see Woodworking shop below)
 - [ ] **Shop:** reconnect Square (setup link below) to grant the shop permissions; in Square, create a `Shop` category and a `Pickup only` category, turn on sales tax for shop items, and add the first listings; set `SQUARE_SHOP_SHIPPING_CENTS` in Netlify to offer shipping
 - [ ] **Woodworking page:** real photos with wood/size/finish captions, starting prices, deposit, lead times, delivery/shipping, guarantee, joinery, follow-up time (all flagged `.todo` or "Photo needed"); add an email notification for the `woodworking-request` form in Netlify
 - [ ] **Copy flagged `.todo`:** travel radius, Ted's story, psychology background

@@ -193,6 +193,17 @@ test("refuses checkouts the shop can't fill", async () => {
 });
 
 test("checkout stays closed unless SHOP_CHECKOUT_OPEN is true", () => {
-  for (const value of [undefined, null, "", "false", "0", "yes", "1"]) assert.equal(checkoutOpen(value), false, String(value));
+  // Passed explicitly: undefined would fall back to the site's real setting.
+  for (const value of [null, "", "false", "0", "yes", "1"]) assert.equal(checkoutOpen(value), false, String(value));
   for (const value of ["true", "TRUE", " true "]) assert.equal(checkoutOpen(value), true, value);
+});
+
+test("checkout is closed when SHOP_CHECKOUT_OPEN is unset", () => {
+  const saved = process.env.SHOP_CHECKOUT_OPEN;
+  delete process.env.SHOP_CHECKOUT_OPEN;
+  try {
+    assert.equal(checkoutOpen(), false);
+  } finally {
+    if (saved !== undefined) process.env.SHOP_CHECKOUT_OPEN = saved;
+  }
 });

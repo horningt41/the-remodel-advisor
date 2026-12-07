@@ -10,7 +10,7 @@ export const SQUARE_ENVIRONMENT = process.env.SQUARE_ENVIRONMENT === "production
 export const SERVICES = Object.freeze({
   "estimate-review": {
     name: "Estimate Review",
-    priceCents: 5000,
+    priceCents: 6000,
     durationMinutes: 60,
     variationId: process.env.SQUARE_ESTIMATE_REVIEW_VARIATION_ID
       || (SQUARE_ENVIRONMENT === "production" ? "AN43VKGAU4BR4Z5EAWI7Y3D7" : ""),
@@ -18,7 +18,7 @@ export const SERVICES = Object.freeze({
   "material-selection": {
     name: "Material Selection",
     priceCents: 4000,
-    durationMinutes: 60,
+    durationMinutes: 30,
     variationId: process.env.SQUARE_MATERIAL_SELECTION_VARIATION_ID
       || (SQUARE_ENVIRONMENT === "production" ? "2NTB6Z25MA56UA4WGQTKVVP7" : ""),
   },

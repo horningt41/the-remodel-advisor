@@ -24,12 +24,12 @@ Shared pieces are filled in by JS: `<span data-icon="name">` becomes an icon, an
 ## Before launch
 
 - [ ] **Square booking:** Ted connects (or reconnects, to grant the new customer-lookup permission) his account using the setup link below, then makes and refunds one real test booking
-- [ ] **Photos:** every "Photo needed" placeholder (about, services, gallery)
-- [ ] **Reviews:** replace the three "Sample review" cards on the home page with real ones, or remove the section
+- [x] **Photos:** every placeholder replaced or removed (Dec 7, 2026). The `.ph` helper still works for future slots
+- [x] **Reviews:** the sample section is commented out in `index.html`; restore it only with real client reviews
 - [x] **Vendor's license:** active as of Dec 1, 2026; `SHOP_CHECKOUT_OPEN=true` is set in Netlify, so online checkout is on (see Woodworking shop below)
 - [ ] **Shop:** reconnect Square (setup link below) to grant the shop permissions; in Square, create a `Shop` category and a `Pickup only` category, turn on sales tax for shop items, and add the first listings; set `SQUARE_SHOP_SHIPPING_CENTS` in Netlify to offer shipping
-- [ ] **Woodworking page:** real photos with wood/size/finish captions, starting prices, deposit, lead times, delivery/shipping, guarantee, joinery, follow-up time (all flagged `.todo` or "Photo needed"); add an email notification for the `woodworking-request` form in Netlify
-- [ ] **Copy flagged `.todo`:** travel radius, Ted's story, psychology background
+- [x] **Woodworking page:** portfolio is real work (bench, cutting board, mallet video in `assets/video/`); policies filled in; form submissions email Ted
+- [x] **Copy flagged `.todo`:** none left
 - [ ] **Legal:** review `terms.html` and `privacy.html` and set effective dates
 - [ ] **Email:** set `SITE.email` once there's a working address; add it to the Netlify form notifications
 - [x] **Domain:** askremodel.com (Cloudflare Registrar; A `@` → 75.2.60.5 and CNAME `www` → the-remodel-advisor.netlify.app, both DNS-only/grey cloud)
@@ -51,7 +51,7 @@ Netlify environment variables: `SQUARE_ENVIRONMENT=production`, `SQUARE_APPLICAT
 
 To connect or reconnect: open `/.netlify/functions/square-oauth-start`, sign in with `square-admin` and the setup key, then approve in Square. You land on `/book?square=connected`.
 
-If Square isn't connected, the page falls back to a "Continue to Square" button for the hosted booking page (links in `SITE.booking`). Prices are hard-coded in both `js/components.js` and `netlify/lib/square.mjs`, and must match Square. `tests/prices.test.mjs` checks the two files match, and Netlify runs `npm test` before every deploy, so a mismatch stops the deploy.
+If Square isn't connected, the page falls back to a "Continue to Square" button for the hosted booking page (links in `SITE.booking`). Prices and session lengths are hard-coded in both `js/components.js` and `netlify/lib/square.mjs`, and must match Square (Estimate Review $60 / 60 min, Material Selection $40 / 30 min, Renovation Consultation $100 / 120 min). A booking is refused if Square's service length differs from the code. `tests/prices.test.mjs` checks the two files match, and Netlify runs `npm test` before every deploy, so a mismatch stops the deploy.
 
 ### Woodworking shop
 

@@ -59,7 +59,7 @@ test("authorizes the card before booking, then captures the payment", async () =
   ]);
   const authorize = square.calls[1].body;
   assert.equal(authorize.autocomplete, false);
-  assert.equal(authorize.amount_money.amount, 5000);
+  assert.equal(authorize.amount_money.amount, 6000);
   assert.equal(authorize.customer_id, "CUST_EXISTING");
   assert.equal(square.calls[2].body.booking.customer_id, "CUST_EXISTING");
 });

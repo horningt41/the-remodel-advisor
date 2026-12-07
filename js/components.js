@@ -28,9 +28,9 @@
   };
 
   const SERVICES = [
-    { id: "estimate-review", name: "Estimate Review", length: "1 hour", price: 50,
+    { id: "estimate-review", name: "Estimate Review", length: "1 hour", price: 60,
       blurb: "An independent read on a contractor's bid before you sign." },
-    { id: "material-selection", name: "Material Selection", length: "1 hour", price: 40,
+    { id: "material-selection", name: "Material Selection", length: "30 minutes", price: 40,
       blurb: "Pick the right materials for the job, with every option explained." },
     { id: "renovation-consultation", name: "Renovation Consultation", length: "2 hours", price: 100,
       blurb: "Plan a remodel start to finish with an experienced guide." },
@@ -205,6 +205,34 @@
       reveals.forEach((el) => io.observe(el));
     } else {
       reveals.forEach((el) => el.classList.add("is-in"));
+    }
+
+    // Showcase videos: <video data-autoplay muted loop playsinline controls preload="none">
+    // play only while on screen, and never on their own for visitors who ask for reduced motion.
+    const videos = document.querySelectorAll("video[data-autoplay]");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (videos.length && !reduceMotion && "IntersectionObserver" in window) {
+      const vio = new IntersectionObserver(
+        (entries) => entries.forEach((en) => {
+          const video = en.target;
+          if (en.isIntersecting) {
+            if (!video.dataset.userPaused) video.play().catch(() => {});
+          } else if (!video.paused) {
+            video.dataset.autoPaused = "1";
+            video.pause();
+          }
+        }),
+        { threshold: 0.4 }
+      );
+      videos.forEach((video) => {
+        // Respect a pause the visitor makes with the controls.
+        video.addEventListener("pause", () => {
+          if (video.dataset.autoPaused) delete video.dataset.autoPaused;
+          else video.dataset.userPaused = "1";
+        });
+        video.addEventListener("play", () => { delete video.dataset.userPaused; });
+        vio.observe(video);
+      });
     }
   }
 

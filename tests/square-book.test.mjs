@@ -38,7 +38,7 @@ test("availability search leaves team-member filtering unrestricted", () => {
 test("validates and normalizes a customer-location booking", () => {
   const result = validateRequest(validRequest);
   assert.equal(result.email, "ada@example.com");
-  assert.equal(result.service.priceCents, 5000);
+  assert.equal(result.service.priceCents, 6000);
   assert.equal(result.address.country, "US");
   assert.equal(result.startAt, "2030-01-02T15:00:00.000Z");
   assert.equal("priceCents" in result, false);
@@ -46,7 +46,7 @@ test("validates and normalizes a customer-location booking", () => {
 
 test("uses the server-side service price regardless of client input", () => {
   const result = validateRequest({ ...validRequest, priceCents: 1 });
-  assert.equal(result.service.priceCents, 5000);
+  assert.equal(result.service.priceCents, 6000);
 });
 
 test("rejects incomplete or out-of-radius at-home addresses", () => {

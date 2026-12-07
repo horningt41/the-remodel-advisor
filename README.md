@@ -33,7 +33,7 @@ Shared pieces are filled in by JS: `<span data-icon="name">` becomes an icon, an
 - [ ] **Legal:** review `terms.html` and `privacy.html` and set effective dates
 - [ ] **Email:** set `SITE.email` once there's a working address; add it to the Netlify form notifications
 - [x] **Domain:** askremodel.com (Cloudflare Registrar; A `@` → 75.2.60.5 and CNAME `www` → the-remodel-advisor.netlify.app, both DNS-only/grey cloud)
-- [ ] **Indexing:** remove the `X-Robots-Tag` block in `netlify.toml` and change `robots.txt` to allow crawling
+- [x] **Indexing:** launched Dec 7, 2026: the `X-Robots-Tag: noindex` header is gone and `robots.txt` allows crawling. Thank-you and 404 pages keep their own `noindex` meta tag
 
 ### Square booking (on-site)
 

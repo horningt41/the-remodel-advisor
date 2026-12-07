@@ -1,5 +1,4 @@
-# Preview phase: the site has placeholder content. Change to "Allow: /" at launch.
 User-agent: *
-Disallow: /
+Allow: /
 
 Sitemap: https://askremodel.com/sitemap.xml

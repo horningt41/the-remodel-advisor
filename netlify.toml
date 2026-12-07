@@ -5,12 +5,10 @@
   publish = "."
   functions = "netlify/functions"
 
-# Preview phase: keep search engines out while the site has placeholder content.
-# Remove this block (and the Disallow in robots.txt) at launch.
+# Security headers for every page. (Launched Dec 7, 2026: search engines may index the site.)
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"

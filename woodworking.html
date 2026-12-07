@@ -35,6 +35,10 @@
           <p class="eyebrow">Custom woodworking</p>
           <h1>Handmade hardwood pieces, <em>built to order.</em></h1>
           <p class="lede">Alongside consulting, I build pieces in my shop: cutting boards, coasters, table tops, and small furniture. Choose one that's finished and ready, or have one built to your size and wood. If it's made of wood, ask.</p>
+          <div class="shop-notice">
+            <p class="shop-notice__title">Ordering a holiday gift?</p>
+            <p>Christmas is less than three weeks away. Finished pieces in the shop are ready now, and small custom pieces like cutting boards and coasters take about 1–2 weeks, so send your request this week to have it in time.</p>
+          </div>
           <div class="btn-row">
             <a class="btn" href="#shop">Shop Finished Pieces <span data-icon="arrow"></span></a>
             <a class="btn btn--ghost" href="#request">Request a Custom Piece</a>
@@ -165,7 +169,7 @@
           </figure>
           <figure class="work__item reveal">
             <video src="assets/video/hardwood-mallet.mp4" poster="assets/video/hardwood-mallet-poster.jpg" width="720" height="1280" data-autoplay muted loop playsinline controls preload="none" style="object-position: 50% 4%;" aria-label="Ted turns a handmade wooden mallet in his hand to show the head from each side, including the end grain."></video>
-            <figcaption><span class="work__name">Shop mallet</span><span class="work__spec">Hardwood head · wooden handle</span></figcaption>
+            <figcaption><span class="work__name">Shop mallet</span><span class="work__spec">Red oak head · Ash handle</span></figcaption>
           </figure>
         </div>
       </div>
@@ -247,7 +251,7 @@
         <div class="faq reveal">
           <details>
             <summary>How long does a custom piece take?</summary>
-            <div class="faq__body"><p>Most small pieces take about 1–2 weeks and furniture about 4–6 weeks, depending on the wood and my current queue. Ordering a gift for the holidays? Send your request by December 10.</p></div>
+            <div class="faq__body"><p>Most small pieces take about 1–2 weeks and furniture about 4–6 weeks, depending on the wood and my current queue. Shopping for a holiday gift? Request small custom pieces this week to have them before Christmas, or choose a finished piece from the shop that’s ready now.</p></div>
           </details>
           <details>
             <summary>How much will it cost?</summary>
@@ -279,7 +283,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">Request a custom piece</p>
           <h2>Tell me what you have in mind.</h2>
-          <p>Rough ideas are fine. I'll follow up within 2 business days with questions and a quote. There's no cost or commitment to ask.</p>
+          <p>Rough ideas are fine. I'll follow up within 2 business days with questions and a quote. There's no cost or commitment to ask. Ordering a holiday gift? Send it this week so there's time to build it before Christmas.</p>
         </div>
         <div class="with-aside">
           <div class="form-card">
@@ -338,9 +342,14 @@
                     <option value="maple">Hard maple</option>
                     <option value="cherry">Cherry</option>
                     <option value="white-oak">White oak</option>
+                    <option value="red-oak">Red oak</option>
                     <option value="mixed">A mix of woods</option>
-                    <option value="other">Other (describe above)</option>
+                    <option value="other">Other</option>
                   </select>
+                </div>
+                <div class="field" id="w-wood-other-field" hidden>
+                  <label for="w-wood-other">Which wood? <span class="req" aria-hidden="true">*</span></label>
+                  <input id="w-wood-other" type="text" name="wood_other" maxlength="100" placeholder="e.g. hickory or ash" disabled>
                 </div>
                 <div class="field">
                   <label for="w-budget">Budget</label>
@@ -461,13 +470,29 @@
         ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("is-drag")));
       });
 
+      // "Other" wood: show a box to name it, required only while it's shown
+      const wood = document.getElementById("w-wood");
+      const woodOtherField = document.getElementById("w-wood-other-field");
+      const woodOther = document.getElementById("w-wood-other");
+      function toggleWoodOther() {
+        const other = wood.value === "other";
+        woodOtherField.hidden = !other;
+        woodOther.disabled = !other;
+        woodOther.required = other;
+      }
+      wood.addEventListener("change", () => {
+        toggleWoodOther();
+        if (!woodOther.disabled) woodOther.focus();
+      });
+      toggleWoodOther();
+
       form.addEventListener("submit", (e) => {
         err.classList.remove("is-visible");
         let msg = "";
         const total = [...form.querySelectorAll("input[type=file]")].reduce((n, i) => n + (i.files[0] ? i.files[0].size : 0), 0);
         if (!form.checkValidity()) {
           const bad = form.querySelector(":invalid");
-          msg = "Please fill in the required fields (name, email, what you'd like made, and a description) and check the agreement box.";
+          msg = "Please fill in the required fields (name, email, what you'd like made, a description, and the wood if you chose Other) and check the agreement box.";
           if (bad) bad.focus();
         } else if (total > MAX) {
           msg = `Your photos add up to ${(total / 1048576).toFixed(1)} MB. Please keep the total under 8 MB, or mention in your description that you have more to share.`;

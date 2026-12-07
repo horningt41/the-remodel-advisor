@@ -19,6 +19,7 @@
     phoneHref: "tel:+15134091625",
     // No working email yet (theremodeladvisor.com is not owned). Leave empty to hide it.
     email: "",
+    city: "Milford, OH",
     area: "Greater Cincinnati & virtual",
     booking: {
       "estimate-review": "https://book.squareup.com/appointments/1s4v9x6ocx649s/location/L25W68QB2RAFJ/services/ZQE4R7GQLSG7QZUCOTPICHGL",
@@ -137,7 +138,7 @@
             <ul class="footer__links footer__contact">
               <li>${icon("phone")}<a href="${SITE.phoneHref}">${SITE.phone}</a></li>
               ${SITE.email ? `<li>${icon("mail")}<a href="mailto:${SITE.email}">${SITE.email}</a></li>` : ""}
-              <li>${icon("pin")}<span>${SITE.area}</span></li>
+              <li>${icon("pin")}<span>Based in ${SITE.city}<br>${SITE.area}</span></li>
             </ul>
           </div>
         </div>
